@@ -7,3 +7,23 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Ensure all clickable interactive elements have pointer cursor and smooth scaling */
+a, 
+button, 
+[role="button"], 
+input[type="submit"], 
+input[type="button"], 
+select, 
+summary, 
+.clickable {
+  cursor: pointer;
+}
+
+/* Interactive click feedback - scales lightly on press */
+a:active, 
+button:active, 
+[role="button"]:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease-out;
+}
+

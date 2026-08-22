@@ -1,17 +1,18 @@
+import { useState, useEffect, useCallback } from "react";
 import { UserProfile } from "../types";
 import { motion, useScroll, useSpring } from "motion/react";
-import { 
-  ArrowUpRight, 
-  Mail, 
-  Github, 
-  Linkedin, 
-  Calendar, 
-  Code, 
-  Award, 
-  BookOpen, 
-  Briefcase, 
-  Phone, 
-  Cpu, 
+import {
+  ArrowUpRight,
+  Mail,
+  Github,
+  Linkedin,
+  Calendar,
+  Code,
+  Award,
+  BookOpen,
+  Briefcase,
+  Phone,
+  Cpu,
   ExternalLink,
   Shield,
   Layers,
@@ -36,8 +37,67 @@ import {
   Link,
   Leaf,
   Bolt,
-  FileText
+  FileText,
+  PanelLeft,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  LayoutGrid,
+  SlidersHorizontal,
+  X,
+  ZoomIn
 } from "lucide-react";
+
+const GALLERY_PHOTOS = [
+  {
+    src: "/Gallery/Buildfest 26 Photo (4).JPG",
+    title: "Buildfest '26 Hackathon",
+    category: "HACKATHON SPRINT",
+    caption: "36-hour continuous build cycle engineering cloud-native microservices and ML models."
+  },
+  {
+    src: "/Gallery/Buildfest 26 Photo (8).JPG",
+    title: "Buildfest '26 Stage Showcase",
+    category: "DEMODAY PITCH",
+    caption: "Presenting live architecture and system benchmarks before panel of industry evaluators."
+  },
+  {
+    src: "/Gallery/DSC02904.JPG",
+    title: "Winner - Google Maps Platform Awards 2025",
+    category: "AWARD WINNER",
+    caption: "Winner of the Google Maps Platform Awards 2025 for engineering high-impact geospatial and mapping solutions."
+  },
+  {
+    src: "/Gallery/WhatsApp Image 2026-06-03 at 10.56.19.jpeg",
+    title: "Intern @ Promantus Inc",
+    category: "ML INTERNSHIP",
+    caption: "Machine Learning Engineer Intern at Promantus Inc, building GenAI LLM architectures, multi-model agents, and automated MLOps pipelines at IITM Research Park."
+  },
+  {
+    src: "/Gallery/WhatsApp Image 2026-06-03 at 10.56.22.jpeg",
+    title: "IITM Research Park Ecosystem",
+    category: "TECH ECOSYSTEM",
+    caption: "Collaborating with deep-tech researchers and engineering mentors at IIT Madras Research Park."
+  },
+  {
+    src: "/Gallery/WhatsApp Image 2026-08-08 at 20.28.41.jpeg",
+    title: "Grootan Tech Showcase",
+    category: "TECH SHOWCASE",
+    caption: "Participating in advanced technical sprints, hackathon evaluations, and developer showcases."
+  }
+];
+
+const NAV_SECTIONS = [
+  { id: "about", label: "About & Ethos", tag: "01" },
+  { id: "tech-stack", label: "Technical Specs", tag: "02" },
+  { id: "experience", label: "Experience & Roles", tag: "03" },
+  { id: "projects", label: "Core Projects", tag: "04" },
+  { id: "certifications", label: "Certifications", tag: "05" },
+  { id: "competitive-programming", label: "Algorithm Matrix", tag: "06" },
+  { id: "gallery", label: "Gallery & Moments", tag: "07" },
+  { id: "distinctions", label: "Honors & Awards", tag: "08" },
+  { id: "booking", label: "Meeting Engine", tag: "09" },
+];
 
 interface MinimalTemplateProps {
   profile: UserProfile;
@@ -51,10 +111,86 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
     restDelta: 0.001
   });
 
+  // Sidebar & Section Tracker States
+  const [activeSection, setActiveSection] = useState<string>("about");
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+
+  // Gallery interactive states
+  const [gallerySlide, setGallerySlide] = useState(0);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const nextSlide = useCallback(() => {
+    setGallerySlide((prev) => (prev + 1) % GALLERY_PHOTOS.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setGallerySlide((prev) => (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
+  }, []);
+
+  const nextLightbox = useCallback(() => {
+    setLightboxIndex((prev) => (prev !== null ? (prev + 1) % GALLERY_PHOTOS.length : null));
+  }, []);
+
+  const prevLightbox = useCallback(() => {
+    setLightboxIndex((prev) => (prev !== null ? (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length : null));
+  }, []);
+
+  // 2-second auto-advancing slideshow
+  useEffect(() => {
+    if (isGalleryPaused) return;
+    const interval = setInterval(() => {
+      setGallerySlide((prev) => (prev + 1) % GALLERY_PHOTOS.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isGalleryPaused]);
+
+  // Track active section for Notion sidebar navigation
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 250;
+      for (const section of NAV_SECTIONS) {
+        const el = document.getElementById(section.id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section.id);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Keyboard navigation for Lightbox and Sidebar
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex !== null) {
+        if (e.key === "Escape") setLightboxIndex(null);
+        if (e.key === "ArrowRight") nextLightbox();
+        if (e.key === "ArrowLeft") prevLightbox();
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        setIsSidebarOpen((prev) => !prev);
+      }
+      if (e.key === "Escape" && isSidebarOpen) {
+        setIsSidebarOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, nextLightbox, prevLightbox, isSidebarOpen]);
+
   // Render individual skill logo with realistic colored branding
   const renderSkillLogo = (skill: string) => {
     const s = skill.toLowerCase().trim();
-    
+
     // Cloud & DevOps
     if (s.includes("azure")) {
       return (
@@ -98,7 +234,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </svg>
       );
     }
-    
+
     // Languages
     if (s === "java") {
       return (
@@ -292,20 +428,103 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
       </div>
 
       {/* Dynamic top scroll status */}
-      <motion.div 
+      <motion.div
         id="scroll-bar"
         className="fixed top-0 left-0 right-0 h-2 bg-black origin-left z-50"
         style={{ scaleX }}
       />
 
+      {/* Floating Menu Button */}
+      <button
+        type="button"
+        onClick={() => setIsSidebarOpen((prev) => !prev)}
+        aria-label="Toggle Navigation Sidebar"
+        className="fixed top-5 left-5 z-40 flex items-center gap-2 border-2 border-black bg-white/95 backdrop-blur-md px-3.5 py-2 text-xs font-mono font-black uppercase shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white transition-all cursor-pointer active:scale-95 rounded-xs"
+        title="Toggle Quick Navigation (⌘N)"
+      >
+        <PanelLeft className="w-4 h-4" />
+        <span className="hidden sm:inline">{isSidebarOpen ? "Close Menu" : "Menu"}</span>
+        <span className="text-[10px] opacity-60 font-mono hidden md:inline">⌘N</span>
+      </button>
+
+      {/* Floating Non-Blocking Sidebar (Page remains completely scrollable & interactive) */}
+      <div
+        className={`fixed top-18 left-5 z-40 w-64 md:w-72 bg-white/98 backdrop-blur-2xl border-3 border-black p-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] rounded-xs transition-all duration-200 ${isSidebarOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-3 pointer-events-none"
+          }`}
+      >
+        {/* Sidebar Header */}
+        <div className="flex items-center justify-between pb-3 border-b-2 border-black">
+          <div className="flex items-center gap-2">
+            <img
+              src="/dev.png"
+              alt="Dev"
+              className="w-5 h-5 object-contain rounded-xs border border-black bg-black"
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith('/DEV.png')) {
+                  e.currentTarget.src = '/DEV.png';
+                }
+              }}
+            />
+            <span className="text-xs font-black font-mono uppercase tracking-wider text-black">Dev Narayanan</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close Menu"
+            className="p-1 border border-black hover:bg-black hover:text-white transition-all cursor-pointer active:scale-90"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Navigation Jump Directory without emojis */}
+        <div className="py-2 space-y-1">
+          <div className="text-[9px] font-mono uppercase tracking-widest opacity-40 font-bold px-1 my-1">
+            PAGE SECTIONS
+          </div>
+          <nav className="space-y-1 max-h-[calc(100vh-250px)] overflow-y-auto pr-1">
+            {NAV_SECTIONS.map((sec) => {
+              const isActive = activeSection === sec.id;
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  className={`flex items-center justify-between px-2.5 py-1.5 rounded-xs text-xs font-mono font-bold uppercase transition-all duration-150 cursor-pointer active:scale-95 ${isActive
+                      ? "bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] translate-x-1"
+                      : "text-neutral-800 hover:bg-black/10 hover:text-black hover:translate-x-0.5"
+                    }`}
+                >
+                  <span>{sec.label}</span>
+                  <span className={`text-[9px] ${isActive ? "text-white/70" : "text-neutral-400"}`}>
+                    [{sec.tag}]
+                  </span>
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Sidebar Footer */}
+        <div className="pt-3 border-t-2 border-black">
+          <a
+            href="/resume.pdf"
+            download="Dev_Narayanan_Resume.pdf"
+            className="flex items-center justify-center gap-2 border-2 border-black p-2 bg-black text-white hover:bg-white hover:text-black text-xs font-mono font-bold uppercase transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:scale-95 cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Download Resume</span>
+          </a>
+        </div>
+      </div>
+
       {/* Main geometric canvas frame wrapping everything with a highly glossy translucent glass effect */}
       <div className="w-full max-w-7xl border-8 border-black bg-white/70 backdrop-blur-3xl flex flex-col justify-between min-h-[calc(100vh-4rem)] relative z-10 shadow-[0_0_80px_rgba(0,0,0,0.15)] rounded-sm">
-        
+
         {/* ================= HEADER SECTION ================= */}
         <header className="flex flex-col lg:flex-row justify-between items-start lg:items-end p-8 md:p-10 border-b-4 border-black gap-6 bg-white/40">
           <div className="space-y-2">
-            <div className="inline-block border border-black px-2 py-0.5 text-[9px] font-mono uppercase tracking-widest font-black bg-black text-white">
-              PORTFOLIO SUITE v2.0
+            <div className="inline-flex items-center gap-2 border-2 border-black px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest font-black bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              <span>DevAsh</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none uppercase">
               {profile.name}
@@ -313,7 +532,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
             <p className="text-xs md:text-sm tracking-[0.25em] font-bold uppercase opacity-75 flex flex-wrap gap-2 items-center">
               <span>{profile.role}</span>
               <span className="opacity-40">&bull;</span>
-              <span>CHENNAI &mdash; CHANDIGARH</span>
+              <span>CHENNAI</span>
             </p>
           </div>
         </header>
@@ -326,15 +545,15 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
               <div className="inline-block border border-black px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
                 Featured Ethos
               </div>
-              
+
               <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
                 {/* Profile Photo Frame */}
                 <div className="relative group shrink-0">
                   <div className="absolute inset-0 bg-black translate-x-2 translate-y-2 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
                   <div className="relative w-36 h-36 border-4 border-black bg-neutral-200 overflow-hidden flex items-center justify-center">
-                    <img 
-                      src="/avatar.jpeg" 
-                      alt="Dev Narayanan" 
+                    <img
+                      src="/avatar.jpeg"
+                      alt="Dev Narayanan"
                       className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
@@ -367,16 +586,16 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex flex-wrap gap-4">
-                    <a 
-                      href="#booking" 
-                      className="inline-flex items-center gap-2 border-4 border-black bg-black text-white px-6 py-3 text-xs font-mono font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                    <a
+                      href="#booking"
+                      className="inline-flex items-center gap-2 border-4 border-black bg-black text-white px-6 py-3 text-xs font-mono font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-200 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 active:scale-95 cursor-pointer"
                     >
                       Book A Session <Calendar className="w-4 h-4 ml-1" />
                     </a>
-                    <a 
-                      href="/resume.pdf" 
+                    <a
+                      href="/resume.pdf"
                       download="Dev_Narayanan_Resume.pdf"
-                      className="inline-flex items-center gap-2 border-4 border-black bg-white text-black px-6 py-3 text-xs font-mono font-black uppercase tracking-wider hover:bg-black hover:text-white transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"
+                      className="inline-flex items-center gap-2 border-4 border-black bg-white text-black px-6 py-3 text-xs font-mono font-black uppercase tracking-wider hover:bg-black hover:text-white transition-all duration-200 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 active:scale-95 cursor-pointer"
                     >
                       Download Resume <FileText className="w-4 h-4 ml-1" />
                     </a>
@@ -393,46 +612,55 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                 Digital Directories
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bold tracking-tight">
-                <a 
+                {/* LinkedIn Button - LinkedIn Branded Theme */}
+                <a
                   href={`https://${profile.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 border border-black p-2.5 bg-white/80 hover:bg-black hover:text-white transition-colors duration-300"
+                  className="flex items-center gap-2.5 border-2 border-[#0A66C2] p-2.5 bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_#0A66C2] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 group font-bold"
                 >
-                  <Linkedin className="w-4 h-4 shrink-0" />
+                  <Linkedin className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>LinkedIn Profile</span>
                 </a>
-                <a 
+
+                {/* GitHub Button - GitHub Branded Theme */}
+                <a
                   href={`https://${profile.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 border border-black p-2.5 bg-white/80 hover:bg-black hover:text-white transition-colors duration-300"
+                  className="flex items-center gap-2.5 border-2 border-[#181717] p-2.5 bg-[#181717] text-white hover:bg-white hover:text-[#181717] transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 group font-bold"
                 >
-                  <Github className="w-4 h-4 shrink-0" />
+                  <Github className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>GitHub Profile</span>
                 </a>
-                <a 
+
+                {/* Email Button */}
+                <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-2 border border-black p-2.5 bg-white/80 hover:bg-black hover:text-white transition-colors duration-300"
+                  className="flex items-center gap-2.5 border-2 border-black p-2.5 bg-white/90 text-black hover:bg-black hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 group"
                 >
-                  <Mail className="w-4 h-4 shrink-0" />
+                  <Mail className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span className="truncate">{profile.email}</span>
                 </a>
-                <a 
+
+                {/* Phone Button */}
+                <a
                   href={`tel:${profile.phone}`}
-                  className="flex items-center gap-2 border border-black p-2.5 bg-white/80 hover:bg-black hover:text-white transition-colors duration-300"
+                  className="flex items-center gap-2.5 border-2 border-black p-2.5 bg-white/90 text-black hover:bg-black hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 group"
                 >
-                  <Phone className="w-4 h-4 shrink-0" />
+                  <Phone className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
                   <span>+91 {profile.phone}</span>
                 </a>
+
+                {/* X / Twitter Profile Button */}
                 {profile.twitter && (
-                  <a 
+                  <a
                     href={`https://${profile.twitter}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 border border-black p-2.5 bg-white/80 hover:bg-black hover:text-white transition-colors duration-300 sm:col-span-2 justify-center"
+                    className="flex items-center justify-center gap-2.5 border-2 border-black p-2.5 bg-white/90 text-black hover:bg-black hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 sm:col-span-2 group font-bold"
                   >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                     </svg>
                     <span>X Profile</span>
@@ -462,7 +690,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           {/* Categorized Tech Stack Grid precisely ordered with icons */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {profile.skills.map((category, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="border border-black p-6 bg-white/80 group hover:bg-black hover:text-white transition-all duration-300 flex flex-col justify-between min-h-[240px] shadow-sm hover:shadow-md"
               >
@@ -475,7 +703,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                       {getCategoryIcon(category.categoryName)}
                     </div>
                   </div>
-                  
+
                   <h3 className="text-xl font-black tracking-tight uppercase group-hover:text-white flex items-center gap-2">
                     {category.categoryName}
                   </h3>
@@ -501,7 +729,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         {/* ================= EXPERIENCE TIMELINE SECTION ================= */}
         <section id="experience" className="border-b-4 border-black bg-white/40">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            
+
             {/* Left Header Sidebar */}
             <div className="lg:col-span-4 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between bg-white/20">
               <div className="space-y-4">
@@ -578,7 +806,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           {/* High-fidelity full columns projects */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {profile.projects.map((project, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="border-4 border-black p-8 bg-white/90 backdrop-blur-md flex flex-col justify-between group hover:bg-black hover:text-white transition-colors duration-300 min-h-[440px]"
               >
@@ -593,9 +821,23 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-3xl font-black tracking-tight uppercase group-hover:text-white">
-                      {project.title}
-                    </h3>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-3xl font-black tracking-tight uppercase group-hover:text-white">
+                        {project.title}
+                      </h3>
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} on GitHub`}
+                          className="p-1.5 border-2 border-black group-hover:border-white bg-white text-black group-hover:bg-black group-hover:text-white transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm shrink-0"
+                          title="Open GitHub Repository"
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
                     <p className="text-xs font-mono uppercase tracking-widest font-black opacity-75 group-hover:text-gray-300">
                       {project.tagline}
                     </p>
@@ -613,7 +855,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                 <div className="mt-8 pt-6 border-t border-black/10 group-hover:border-white/20 flex flex-col gap-4">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag, tagIdx) => (
-                      <span 
+                      <span
                         key={tagIdx}
                         className="text-[9px] font-mono font-bold uppercase border border-black group-hover:border-white px-2 py-0.5 bg-white text-black group-hover:bg-black group-hover:text-white transition-colors"
                       >
@@ -621,6 +863,21 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                       </span>
                     ))}
                   </div>
+
+                  {project.link && (
+                    <div className="pt-2">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border-2 border-black group-hover:border-white px-4 py-2 text-xs font-mono font-black uppercase bg-black text-white group-hover:bg-white group-hover:text-black transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] active:scale-95 cursor-pointer"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>View Repository &bull; README</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -645,8 +902,8 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {profile.certificates.map((cert, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="border border-black p-5 bg-white/80 hover:bg-black hover:text-white transition-all duration-300 flex flex-col justify-between min-h-[140px] shadow-sm group"
               >
                 <div className="flex justify-between items-start gap-4">
@@ -706,8 +963,100 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           </div>
         </section>
 
+        {/* ================= GALLERY & EVENT ARCHIVES SECTION ================= */}
+        <section id="gallery" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
+                Visual Documentation
+              </span>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
+                GALLERY & MOMENTS
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-2 border-2 border-black px-3 py-1.5 text-xs font-mono font-bold uppercase bg-black text-white shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                2s Auto-Slide
+              </span>
+            </div>
+          </div>
+
+          {/* Adaptive Dynamic Canvas Slideshow (Sizes dynamically based on image) */}
+          <div
+            className="flex flex-col items-center justify-center space-y-4"
+            onMouseEnter={() => setIsGalleryPaused(true)}
+            onMouseLeave={() => setIsGalleryPaused(false)}
+          >
+            <div className="relative border-4 border-black bg-black/95 p-2 md:p-3 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] rounded-xs w-full max-w-4xl mx-auto flex flex-col items-center justify-center transition-all duration-300">
+
+              {/* Photo Image Display - Natural dynamic sizing */}
+              <div className="relative w-full flex items-center justify-center min-h-[300px] max-h-[600px] overflow-hidden rounded-xs bg-neutral-900">
+                <img
+                  key={gallerySlide}
+                  src={encodeURI(GALLERY_PHOTOS[gallerySlide].src)}
+                  alt={GALLERY_PHOTOS[gallerySlide].title}
+                  className="max-h-[540px] w-auto max-w-full object-contain transition-all duration-500 select-none cursor-pointer"
+                  onClick={() => setLightboxIndex(gallerySlide)}
+                  loading="lazy"
+                />
+
+                {/* Navigation Arrows */}
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous Photo"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 md:p-3 border-2 border-black bg-white/95 text-black hover:bg-black hover:text-white transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:scale-90 cursor-pointer rounded-xs z-20"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next Photo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 md:p-3 border-2 border-black bg-white/95 text-black hover:bg-black hover:text-white transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:scale-90 cursor-pointer rounded-xs z-20"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+
+                {/* Top Badges */}
+                <div className="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10">
+                  <span className="pointer-events-auto border-2 border-black px-2.5 py-1 text-[10px] font-mono font-black uppercase bg-black text-white shadow-sm">
+                    {GALLERY_PHOTOS[gallerySlide].category}
+                  </span>
+                  <span className="pointer-events-auto border-2 border-black px-2.5 py-1 text-[10px] font-mono font-black bg-white text-black shadow-sm">
+                    [ {gallerySlide + 1 < 10 ? `0${gallerySlide + 1}` : gallerySlide + 1} / 0{GALLERY_PHOTOS.length} ]
+                  </span>
+                </div>
+              </div>
+
+              {/* Bottom Caption Bar */}
+              <div className="w-full bg-black text-white pt-3 pb-1 px-2 md:px-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                  <h3 className="text-sm md:text-base font-black uppercase tracking-tight">
+                    {GALLERY_PHOTOS[gallerySlide].title}
+                  </h3>
+                  <p className="text-xs font-mono opacity-80 mt-0.5">
+                    {GALLERY_PHOTOS[gallerySlide].caption}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(gallerySlide)}
+                  className="inline-flex items-center gap-1.5 border-2 border-white/60 bg-white/10 hover:bg-white hover:text-black px-3.5 py-1.5 text-xs font-mono font-bold uppercase transition-all duration-200 cursor-pointer active:scale-95 shrink-0"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Full View</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
         {/* ================= HONORS & ACHIEVEMENTS SECTION ================= */}
-        <section className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="distinctions" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
@@ -761,17 +1110,17 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                 BOOK A<br />SESSION INSTANTLY
               </h2>
               <div className="pt-4 flex flex-col sm:flex-row gap-3">
-                <a 
+                <a
                   href={profile.calComUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-black px-5 py-2.5 font-mono text-xs font-black uppercase bg-black text-white hover:bg-white hover:text-black transition-all shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-black px-5 py-2.5 font-mono text-xs font-black uppercase bg-black text-white hover:bg-white hover:text-black transition-all duration-200 shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none active:scale-95 cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5"
                 >
                   Open External Terminal <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
-                <a 
+                <a
                   href="#about"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-black px-5 py-2.5 font-mono text-xs font-black uppercase bg-white text-black hover:bg-black hover:text-white transition-all shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-black px-5 py-2.5 font-mono text-xs font-black uppercase bg-white text-black hover:bg-black hover:text-white transition-all duration-200 shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none active:scale-95 cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5"
                 >
                   Navigate to About Me &uarr;
                 </a>
@@ -814,6 +1163,85 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </footer>
 
       </div>
+
+      {/* ================= FULLSCREEN LIGHTBOX MODAL ================= */}
+      {lightboxIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 md:p-8 select-none"
+          onClick={() => setLightboxIndex(null)}
+        >
+          {/* Modal Header */}
+          <div
+            className="w-full max-w-6xl flex justify-between items-center border-b-2 border-white/20 pb-4 text-white z-10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3">
+              <span className="border border-white/40 px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-white/10">
+                {GALLERY_PHOTOS[lightboxIndex].category}
+              </span>
+              <span className="text-xs font-mono opacity-70">
+                [ {lightboxIndex + 1 < 10 ? `0${lightboxIndex + 1}` : lightboxIndex + 1} / 0{GALLERY_PHOTOS.length} ]
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="Close Lightbox"
+              className="p-2 border-2 border-white bg-white text-black hover:bg-transparent hover:text-white transition-all cursor-pointer active:scale-90"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Modal Image Display Stage */}
+          <div
+            className="relative w-full max-w-6xl flex-1 flex items-center justify-center my-4 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={encodeURI(GALLERY_PHOTOS[lightboxIndex].src)}
+              alt={GALLERY_PHOTOS[lightboxIndex].title}
+              className="max-w-full max-h-[75vh] object-contain border-4 border-white/10 shadow-2xl"
+            />
+
+            {/* Prev / Next Modal Buttons */}
+            <button
+              type="button"
+              onClick={prevLightbox}
+              aria-label="Previous"
+              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 p-3 border-2 border-white bg-black/80 text-white hover:bg-white hover:text-black transition-all active:scale-90 cursor-pointer shadow-lg"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <button
+              type="button"
+              onClick={nextLightbox}
+              aria-label="Next"
+              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 p-3 border-2 border-white bg-black/80 text-white hover:bg-white hover:text-black transition-all active:scale-90 cursor-pointer shadow-lg"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Modal Caption Footer */}
+          <div
+            className="w-full max-w-6xl border-t-2 border-white/20 pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-white gap-2 z-10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <h3 className="text-base md:text-lg font-black uppercase">
+                {GALLERY_PHOTOS[lightboxIndex].title}
+              </h3>
+              <p className="text-xs font-mono opacity-70">
+                {GALLERY_PHOTOS[lightboxIndex].caption}
+              </p>
+            </div>
+            <div className="text-[10px] font-mono opacity-50 uppercase tracking-widest">
+              Press ESC or Click Outside to Close &bull; Use Arrow Keys &larr; &rarr;
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

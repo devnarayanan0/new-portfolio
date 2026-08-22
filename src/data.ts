@@ -101,6 +101,7 @@ export const PRESETS: Record<string, UserProfile> = {
         title: "CHAR.A.I",
         category: "AI Engineering",
         tagline: "Sub-second RAG platform and automated communication agent.",
+        link: "https://github.com/devnarayanan0/CHAR.A.I/blob/main/README.md",
         description: [
           "Deployed a cloud-native RAG platform on Azure integrating Meta Llama, Pinecone Vector DB, and Sentence Transformers for sub-second semantic search across 5,000+ document chunks.",
           "Built an event-driven FastAPI backend with WhatsApp Cloud API, PostgreSQL, and Azure Monitor for real-time document assistance, handling 1,000+ queries with +35% response relevance."
