@@ -48,6 +48,31 @@ import {
   ZoomIn
 } from "lucide-react";
 
+const SKILL_LOGOS: Record<string, string> = {
+  "fastapi": "FastAPI.png",
+  "typescript": "TypeScript.png",
+  "jenkins": "Jenkins.png",
+  "azure": "Azure.png",
+  "c++": "C++.png",
+  "github actions": "GitHub Actions.png",
+  "go": "Go.png",
+  "postgresql": "PostgreSQL.png",
+  "numpy": "Numpy.png",
+  "langchain": "LangChain.png",
+  "javascript": "JavaScript.png",
+  "keras": "Keras.png",
+  "aws": "AWS.png",
+  "gcp": "GCP.png",
+  "java": "Java.png",
+  "spring boot": "Spring Boot.png",
+  "express.js": "Express.js.png",
+  "pandas": "Pandas.png",
+  "python": "Python.png",
+  "kubernetes": "Kubernetes.png",
+  "docker": "Docker.png",
+  "tensorflow": "TensorFlow.png"
+};
+
 const GALLERY_PHOTOS = [
   {
     src: "/Gallery/Buildfest 26 Photo (4).JPG",
@@ -88,15 +113,16 @@ const GALLERY_PHOTOS = [
 ];
 
 const NAV_SECTIONS = [
-  { id: "about", label: "About & Ethos", tag: "01" },
-  { id: "tech-stack", label: "Technical Specs", tag: "02" },
-  { id: "experience", label: "Experience & Roles", tag: "03" },
-  { id: "projects", label: "Core Projects", tag: "04" },
-  { id: "certifications", label: "Certifications", tag: "05" },
-  { id: "competitive-programming", label: "Algorithm Matrix", tag: "06" },
-  { id: "gallery", label: "Gallery & Moments", tag: "07" },
-  { id: "distinctions", label: "Honors & Awards", tag: "08" },
-  { id: "booking", label: "Meeting Engine", tag: "09" },
+  { id: "about", label: "Summary", tag: "01" },
+  { id: "education", label: "Education", tag: "02" },
+  { id: "tech-stack", label: "Skills", tag: "03" },
+  { id: "experience", label: "Professional Experience", tag: "04" },
+  { id: "projects", label: "Projects", tag: "05" },
+  { id: "certifications", label: "Certificates", tag: "06" },
+  { id: "distinctions", label: "Achievements", tag: "07" },
+  { id: "volunteering", label: "Volunteering", tag: "08" },
+  { id: "gallery", label: "Gallery & Moments", tag: "09" },
+  { id: "booking", label: "Meeting Engine", tag: "10" },
 ];
 
 interface MinimalTemplateProps {
@@ -521,7 +547,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
       <div className="w-full max-w-7xl border-8 border-black bg-white/70 backdrop-blur-3xl flex flex-col justify-between min-h-[calc(100vh-4rem)] relative z-10 shadow-[0_0_80px_rgba(0,0,0,0.15)] rounded-sm">
 
         {/* ================= HEADER SECTION ================= */}
-        <header className="flex flex-col lg:flex-row justify-between items-start lg:items-end p-8 md:p-10 border-b-4 border-black gap-6 bg-white/40">
+        <header className="order-0 flex flex-col lg:flex-row justify-between items-start lg:items-end p-8 md:p-10 border-b-4 border-black gap-6 bg-white/40">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 border-2 border-black px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest font-black bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
               <span>DevAsh</span>
@@ -538,12 +564,12 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </header>
 
         {/* ================= INTRO & ABOUT SECTION ================= */}
-        <section id="about" className="grid grid-cols-1 lg:grid-cols-12 border-b-4 border-black bg-white/40">
+        <section id="about" className="order-1 grid grid-cols-1 lg:grid-cols-12 border-b-4 border-black bg-white/40">
           {/* Left Column (Bio statement & details) */}
           <div className="lg:col-span-7 p-8 md:p-10 border-b border-black lg:border-b-0 lg:border-r border-black flex flex-col justify-center gap-6 bg-white/50">
             <div className="space-y-6">
               <div className="inline-block border border-black px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
-                Featured Ethos
+                Summary
               </div>
 
               <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
@@ -634,6 +660,16 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                   <span>GitHub Profile</span>
                 </a>
 
+                <a
+                  href={profile.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 border-2 border-black p-2.5 bg-white/90 text-black hover:bg-black hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 group"
+                >
+                  <ExternalLink className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
+                  <span>Portfolio</span>
+                </a>
+
                 {/* Email Button */}
                 <a
                   href={`mailto:${profile.email}`}
@@ -671,19 +707,48 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           </div>
         </section>
 
+        {/* ================= EDUCATION ================= */}
+        <section id="education" className="order-2 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
+                Academic Background
+              </span>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
+                EDUCATION
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {profile.education.map((education, idx) => (
+              <div key={idx} className="border border-black p-6 bg-white/80 hover:bg-black hover:text-white transition-all duration-300 shadow-sm group">
+                <div className="flex justify-between items-start gap-4 border-b border-black/10 group-hover:border-white/20 pb-3">
+                  <span className="text-[10px] font-mono font-bold opacity-40">[{idx < 9 ? `0${idx + 1}` : idx + 1}]</span>
+                  <span className="text-[10px] font-mono font-bold uppercase text-right">{education.duration}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-black uppercase tracking-tight">{education.institution}</h3>
+                <p className="mt-1 text-sm font-bold">{education.degree}</p>
+                <p className="mt-3 text-xs font-mono opacity-70">{education.location}</p>
+                {education.details && <p className="mt-2 text-xs font-mono opacity-70">{education.details}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* ================= TECH STACK LAYOUT SECTION ================= */}
-        <section id="tech-stack" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="tech-stack" className="order-3 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
                 Architectural Layers
               </span>
               <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
-                TECHNICAL SPECS
+                SKILLS
               </h2>
             </div>
             <p className="text-xs max-w-sm leading-relaxed opacity-70 uppercase font-mono font-semibold">
-              Fine-tuned expertise across cloud-native environments, automated ML workflows, robust backends, and low-latency system-level routines.
+              Programming languages, systems and concurrency, frameworks, AI and ML, cloud and DevOps, and computer science fundamentals.
             </p>
           </div>
 
@@ -714,7 +779,13 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                     {category.skills.map((skill, sIdx) => (
                       <li key={sIdx} className="flex items-center gap-2 text-[11px] font-mono font-bold border border-black/5 group-hover:border-white/10 bg-black/5 group-hover:bg-white/5 p-2 rounded transition-all">
                         <div className="flex items-center justify-center w-5 h-5 bg-white border border-black/10 rounded group-hover:border-white/20 shrink-0 shadow-sm text-black">
-                          {renderSkillLogo(skill)}
+                          {SKILL_LOGOS[skill.toLowerCase()] ? (
+                            <img
+                              src={`/logos/${encodeURIComponent(SKILL_LOGOS[skill.toLowerCase()])}`}
+                              alt={`${skill} logo`}
+                              className="w-4 h-4 object-contain"
+                            />
+                          ) : renderSkillLogo(skill)}
                         </div>
                         <span className="truncate">{skill}</span>
                       </li>
@@ -727,7 +798,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </section>
 
         {/* ================= EXPERIENCE TIMELINE SECTION ================= */}
-        <section id="experience" className="border-b-4 border-black bg-white/40">
+        <section id="experience" className="order-4 border-b-4 border-black bg-white/40">
           <div className="grid grid-cols-1 lg:grid-cols-12">
 
             {/* Left Header Sidebar */}
@@ -737,10 +808,10 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                   Service Records
                 </div>
                 <h2 className="text-4xl lg:text-5xl font-black tracking-tighter uppercase leading-[0.9]">
-                  PROFESSIONAL<br />CHRONOLOGY
+                  PROFESSIONAL<br />EXPERIENCE
                 </h2>
                 <p className="text-sm opacity-75 max-w-xs leading-relaxed">
-                  Consistently delivering robust database synchronization systems, generative AI systems, and high-performance APIs.
+                  Backend Developer at ARMB, AI Engineer at Promantus Inc, and FullStack Developer at Careerschool IT Solutions.
                 </p>
               </div>
 
@@ -759,7 +830,11 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-black/10 group-hover:border-white/20 pb-4 transition-colors">
                     <div>
                       <h3 className="text-2xl font-black uppercase tracking-tight group-hover:text-white">
-                        {exp.company}
+                        {exp.link ? (
+                          <a href={exp.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            {exp.company}
+                          </a>
+                        ) : exp.company}
                       </h3>
                       <p className="text-xs font-mono uppercase tracking-widest opacity-60 group-hover:text-gray-300 font-bold">
                         {exp.role} &mdash; {exp.location}
@@ -788,18 +863,18 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </section>
 
         {/* ================= PROJECTS GRID SECTION ================= */}
-        <section id="projects" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="projects" className="order-5 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
                 Production Artifacts
               </span>
               <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
-                CORE PROJECTS
+                PROJECTS
               </h2>
             </div>
             <p className="text-xs max-w-sm leading-relaxed opacity-70 uppercase font-mono font-semibold">
-              Live-deployed software showcasing full-stack capabilities, system synchronization, and state-of-the-art NLP vector workflows.
+              DevSync and CHAR.A.I.
             </p>
           </div>
 
@@ -830,11 +905,11 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Open ${project.title} on GitHub`}
+                          aria-label={`Open ${project.title} link`}
                           className="p-1.5 border-2 border-black group-hover:border-white bg-white text-black group-hover:bg-black group-hover:text-white transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm shrink-0"
-                          title="Open GitHub Repository"
+                          title={project.linkLabel ?? "Open project link"}
                         >
-                          <Github className="w-4 h-4" />
+                          {project.linkLabel ? <ExternalLink className="w-4 h-4" /> : <Github className="w-4 h-4" />}
                         </a>
                       )}
                     </div>
@@ -872,8 +947,8 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 border-2 border-black group-hover:border-white px-4 py-2 text-xs font-mono font-black uppercase bg-black text-white group-hover:bg-white group-hover:text-black transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] active:scale-95 cursor-pointer"
                       >
-                        <Github className="w-3.5 h-3.5" />
-                        <span>View Repository &bull; README</span>
+                        {project.linkLabel ? <ExternalLink className="w-3.5 h-3.5" /> : <Github className="w-3.5 h-3.5" />}
+                        <span>{project.linkLabel ?? "View Repository / README"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -885,18 +960,18 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </section>
 
         {/* ================= PROFESSIONAL CERTIFICATIONS ================= */}
-        <section id="certifications" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="certifications" className="order-6 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
-                Validation Systems
+                Certificates
               </span>
               <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
-                PROFESSIONAL CERTIFICATIONS
+                CERTIFICATES
               </h2>
             </div>
             <p className="text-xs max-w-sm leading-relaxed opacity-70 uppercase font-mono font-semibold">
-              Rigorous credential validation from key platform vendors confirming advanced architecture and cloud development abilities.
+              Certified skills across app development, AI architecture, cloud services, and security operations.
             </p>
           </div>
 
@@ -909,12 +984,21 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                 <div className="flex justify-between items-start gap-4">
                   <div className="space-y-2">
                     <span className="text-[10px] font-mono font-bold opacity-40">[{idx < 9 ? `0${idx + 1}` : idx + 1}]</span>
-                    <h3 className="text-sm font-black uppercase tracking-tight">{cert.name}</h3>
+                    <h3 className="text-sm font-black uppercase tracking-tight">
+                      {cert.link ? (
+                        <a href={cert.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          {cert.name}
+                        </a>
+                      ) : cert.name}
+                    </h3>
                   </div>
                   <span className="text-[9px] font-mono font-black uppercase border border-black bg-black text-white px-2 py-0.5 group-hover:bg-white group-hover:text-black transition-colors shrink-0">
                     {cert.issuer}
                   </span>
                 </div>
+                {cert.details && (
+                  <p className="mt-3 text-xs leading-relaxed opacity-75">{cert.details}</p>
+                )}
                 <div className="mt-4 flex items-center justify-between text-[10px] font-mono opacity-50 font-bold border-t border-black/10 pt-3 group-hover:border-white/20">
                   <span>VERIFIED ID STATUS</span>
                   <span className="text-emerald-600 font-extrabold">ACTIVE</span>
@@ -924,47 +1008,8 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           </div>
         </section>
 
-        {/* ================= COMPETITIVE PROGRAMMING ================= */}
-        <section id="competitive-programming" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
-            <div className="space-y-1">
-              <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
-                Algorithmic Intel
-              </span>
-              <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
-                COMPETITIVE PROGRAMMING
-              </h2>
-            </div>
-            <p className="text-xs max-w-sm leading-relaxed opacity-70 uppercase font-mono font-semibold">
-              Consistently active on core data structure problems, evaluating complexity, and solving algorithmic challenges.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {profile.competitiveProgramming.map((cp, idx) => (
-              <div key={idx} className="border border-black p-6 bg-white/80 hover:bg-black hover:text-white transition-all duration-300 flex flex-col justify-between min-h-[160px] shadow-sm">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center border-b border-black/10 pb-2">
-                    <span className="text-lg font-black uppercase tracking-wider">{cp.platform}</span>
-                    <span className="text-[10px] font-mono uppercase bg-black text-white px-2.5 py-0.5 font-bold">
-                      {cp.username}
-                    </span>
-                  </div>
-                  <p className="text-xs md:text-sm font-mono font-bold opacity-80 leading-relaxed">
-                    {cp.details}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between text-[10px] font-mono opacity-55 font-bold">
-                  <span>ALGORITHMIC MATRIX PROFILES</span>
-                  <span>ACTIVE</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ================= GALLERY & EVENT ARCHIVES SECTION ================= */}
-        <section id="gallery" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="gallery" className="order-9 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
@@ -1056,22 +1101,22 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </section>
 
         {/* ================= HONORS & ACHIEVEMENTS SECTION ================= */}
-        <section id="distinctions" className="p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+        <section id="distinctions" className="order-7 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
-                Industry Awards
+                Achievements
               </span>
               <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
-                DISTINCTIONS
+                ACHIEVEMENTS
               </h2>
             </div>
             <p className="text-xs max-w-sm leading-relaxed opacity-70 uppercase font-mono font-semibold">
-              National recognition in software hackathons, cloud architectures, and technological development.
+              Awards, hackathon results, and competitive programming milestones.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {profile.achievements.map((ach, idx) => (
               <div key={idx} className="border border-black p-6 bg-white/80 hover:bg-black hover:text-white transition-all duration-300 flex flex-col justify-between min-h-[180px]">
                 <div className="space-y-3">
@@ -1084,7 +1129,11 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                     )}
                   </div>
                   <h4 className="text-sm font-black uppercase tracking-tight leading-tight">
-                    {ach.title}
+                    {ach.link ? (
+                      <a href={ach.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {ach.title}
+                      </a>
+                    ) : ach.title}
                   </h4>
                   <p className="text-xs leading-relaxed opacity-75">
                     {ach.details}
@@ -1098,8 +1147,31 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
           </div>
         </section>
 
+        <section id="volunteering" className="order-8 p-8 md:p-10 border-b-4 border-black bg-white/40 space-y-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-black pb-6">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold tracking-widest uppercase opacity-50">
+                Community
+              </span>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
+                VOLUNTEERING
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {profile.volunteering.map((item, idx) => (
+              <div key={idx} className="border border-black p-6 bg-white/80 hover:bg-black hover:text-white transition-all duration-300 shadow-sm">
+                <h3 className="text-lg font-black uppercase tracking-tight">{item.organization}</h3>
+                <p className="mt-2 text-xs font-mono font-bold uppercase opacity-60">{item.role}</p>
+                <p className="mt-4 text-sm leading-relaxed opacity-80">{item.details}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* ================= CAL.COM MEETING SCHEDULER SECTION ================= */}
-        <section id="booking" className="grid grid-cols-1 lg:grid-cols-12 border-b border-black bg-white/45 backdrop-blur-md">
+        <section id="booking" className="order-10 grid grid-cols-1 lg:grid-cols-12 border-b border-black bg-white/45 backdrop-blur-md">
           {/* Info Side with streamlined layout */}
           <div className="lg:col-span-5 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between bg-white/30">
             <div className="space-y-6">
@@ -1122,7 +1194,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
                   href="#about"
                   className="inline-flex items-center justify-center gap-2 border-2 border-black px-5 py-2.5 font-mono text-xs font-black uppercase bg-white text-black hover:bg-black hover:text-white transition-all duration-200 shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:shadow-none active:scale-95 cursor-pointer hover:translate-x-0.5 hover:translate-y-0.5"
                 >
-                  Navigate to About Me &uarr;
+                  Navigate to Summary &uarr;
                 </a>
               </div>
             </div>
@@ -1146,7 +1218,7 @@ export default function MinimalTemplate({ profile }: MinimalTemplateProps) {
         </section>
 
         {/* ================= FOOTER ================= */}
-        <footer className="flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:p-10 min-h-[6rem] gap-6 bg-white/40 border-t-4 border-black">
+        <footer className="order-11 flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:p-10 min-h-[6rem] gap-6 bg-white/40 border-t-4 border-black">
           <div className="text-[10px] font-bold tracking-[0.2em] uppercase">
             Available for collaboration &mdash; {profile.email} &bull; +91 {profile.phone}
           </div>

@@ -2,12 +2,13 @@ import { UserProfile } from "./types";
 
 export const PRESETS: Record<string, UserProfile> = {
   developer: {
-    name: "Dev Narayanan",
-    role: "Backend Developer & ML Engineer",
+    name: "Dev Narayanan M",
+    role: "Backend and AI Engineer",
     tagline: "Developing innovative solutions with a passion for exploration.",
-    bio: "I enjoy programming and exploring technology. I've participated in 10+ hackathons & ideathons, and have a passion for building innovative solutions.",
+    bio: "Backend and AI Engineer driven by cost-effective decision-making and optimized architecture, designing systems that balance performance, scalability, and cloud spend from day one.",
     email: "devnarayananmp@outlook.com",
     phone: "7200176502",
+    portfolioUrl: "https://devnarayanan0.vercel.app",
     github: "github.com/devnarayanan0",
     linkedin: "linkedin.com/in/devnarayanan0",
     leetcode: "leetcode.com/u/devnarayanan0",
@@ -19,11 +20,11 @@ export const PRESETS: Record<string, UserProfile> = {
         degree: "B.Tech in Information Technology",
         duration: "09/2024 – 09/2028",
         location: "Chennai, IN",
-        details: "CGPA: 8.55 / 10"
+        details: "Cumulative GPA: 8.4 / 10"
       },
       {
         institution: "IIT Mandi",
-        degree: "Minor In CSE & Advanced Technology",
+        degree: "Minor in CSE & Advanced Technology",
         duration: "01/2025 – 01/2026",
         location: "Mandi, IN"
       }
@@ -34,51 +35,52 @@ export const PRESETS: Record<string, UserProfile> = {
         role: "Backend Developer",
         duration: "04/2026 – Present",
         location: "Remote",
+        link: "https://lnkd.in/p/gJV5YHBh",
         bullets: [
-          "Architected SkipIt, a service marketplace connecting Requesters and Providers with profile, address, and request-lifecycle modules, streamlining booking operations by 35%.",
-          "Engineered 20+ RESTful APIs with Java, Spring Boot, PostgreSQL, and JWT auth; designed normalized schemas and RBAC, improving API performance by 30% and feature delivery by 25%."
+          "Architected and developed SkipIt, a service-based marketplace platform connecting Requesters and Service Providers, with profile management, address services, and request-lifecycle modules that streamlined booking operations by 35%.",
+          "Engineered 20+ RESTful APIs using Java, Spring Boot, PostgreSQL, and JWT authentication while designing normalized database schemas and role-based access controls, improving API performance by 30% and accelerating feature delivery by 25% through reusable service-layer architecture, DTO-driven design, and clean separation of concerns."
         ]
       },
       {
         company: "Promantus Inc",
-        role: "Machine Learning Engineer",
+        role: "AI Engineer",
         duration: "04/2026 – 06/2026",
         location: "IITMRP",
         bullets: [
-          "Built GenAI applications using LLMs, multi-model agents, and RAG architectures, backed by an optimized MLOps pipeline for efficient model deployment.",
-          "Automated model retraining workflows, reducing retraining time and deployment turnaround by 14%."
+          "Built GenAI applications leveraging LLMs, multi-agent orchestration, and RAG (Retrieval-Augmented Generation) with LangChain and VectorDB integrations, improving response accuracy and relevance across multi-turn conversations.",
+          "Optimized AI pipelines for embedding generation, vector retrieval, and model inference through prompt engineering and caching strategies, reducing processing time by 25% while improving scalability and reliability under production load."
         ]
       },
       {
         company: "Careerschool IT Solutions",
         role: "FullStack Developer",
         duration: "11/2025 – 12/2025",
-        location: "Chennai, IN",
+        location: "Chennai",
         bullets: [
-          "Implemented a full-stack school website enabling the institution to process student applications fully online, increasing seamless application completion rates."
+          "Implemented a full-stack school website using Express.js and PostgreSQL, designing RESTful APIs and relational schemas for admissions that let the institution accept, track, and manage applications online through a single, centralized platform."
         ]
       }
     ],
     skills: [
       {
-        categoryName: "Cloud & Devops",
-        skills: ["Azure", "AWS", "GCP", "Docker", "Kubernetes", "Jenkins", "GitHub Actions"]
-      },
-      {
-        categoryName: "AI Engineering & ML",
-        skills: ["LLMs", "LangChain", "VectorDB", "TensorFlow", "Keras", "Pandas", "Numpy"]
+        categoryName: "Programming Languages",
+        skills: ["Java", "C", "C++", "Python", "JavaScript"]
       },
       {
         categoryName: "Systems & Concurrency",
-        skills: ["Distributed Systems", "Multi-threading", "Concurrency", "System Design", "Debugging & Profiling"]
+        skills: ["Distributed Systems", "Multithreading", "Concurrency", "System Design"]
       },
       {
         categoryName: "Frameworks & Technologies",
         skills: ["Spring Boot", "Microservices", "REST APIs", "Express.js", "FastAPI", "PostgreSQL"]
       },
       {
-        categoryName: "Programming Languages",
-        skills: ["Java", "C++", "Python", "Go", "JavaScript", "TypeScript"]
+        categoryName: "AI Engineering & ML",
+        skills: ["LLMs", "Multi-Agent Systems", "MCP", "Pandas", "NumPy", "Deep Learning"]
+      },
+      {
+        categoryName: "Cloud & DevOps",
+        skills: ["Azure", "AWS", "Docker", "Jenkins", "GitHub Actions"]
       },
       {
         categoryName: "CS Fundamentals",
@@ -89,66 +91,99 @@ export const PRESETS: Record<string, UserProfile> = {
       {
         title: "DevSync",
         category: "Backend Engine",
-        tagline: "High-performance multi-cloud state synchronization system.",
+        tagline: "Spring Boot | React | Electron | PostgreSQL | Google Drive API | AWS S3",
+        link: "https://devsync-landing.vercel.app/",
+        linkLabel: "Visit Project Website",
         description: [
-          "Architected a multi-cloud sync platform integrating AWS S3 and Google Drive APIs with bi-directional sync, folder mapping, and version tracking for 10,000+ files.",
-          "Built a Spring Boot sync engine with PostgreSQL state management, concurrent background workers, and conflict resolution, cutting manual file operations by 80% at 99.9% reliability."
+          "Architected a multi-cloud file synchronization platform integrating AWS S3 and Google Drive APIs, enabling bi-directional synchronization, folder mapping, and version tracking for 10,000+ files across distributed cloud and local environments.",
+          "Developed a Spring Boot synchronization engine with PostgreSQL-backed state management, background workers, and scheduled sync jobs, reducing manual file operations by 80% while maintaining 99.9% reliability."
         ],
-        tags: ["Spring Boot", "React", "PostgreSQL", "Google Drive API", "AWS S3"],
+        tags: ["Spring Boot", "React", "Electron", "PostgreSQL", "Google Drive API", "AWS S3"],
         color: "#000000"
       },
       {
         title: "CHAR.A.I",
         category: "AI Engineering",
-        tagline: "Sub-second RAG platform and automated communication agent.",
+        tagline: "FastAPI | RAG | WhatsApp Cloud API | Meta LLM | Pinecone | PostgreSQL",
         link: "https://github.com/devnarayanan0/CHAR.A.I/blob/main/README.md",
         description: [
-          "Deployed a cloud-native RAG platform on Azure integrating Meta Llama, Pinecone Vector DB, and Sentence Transformers for sub-second semantic search across 5,000+ document chunks.",
-          "Built an event-driven FastAPI backend with WhatsApp Cloud API, PostgreSQL, and Azure Monitor for real-time document assistance, handling 1,000+ queries with +35% response relevance."
+          "Architected and deployed a cloud-native Retrieval-Augmented Generation (RAG) platform on Azure App Services, integrating Meta Llama, Pinecone Vector DB, and Sentence Transformers to process and retrieve knowledge from 5,000+ document chunks with sub-second semantic search latency, enabling grounded and context-aware answers.",
+          "Built an event-driven FastAPI backend with WhatsApp Cloud API, PostgreSQL, Azure Monitor, and Application Insights, enabling real-time AI document assistance and orchestration of 1,000+ user queries with +35% response relevance."
         ],
-        tags: ["FastAPI", "RAG", "WhatsApp Cloud API", "Meta Llama", "Pinecone", "PostgreSQL"],
+        tags: ["FastAPI", "RAG", "WhatsApp Cloud API", "Meta LLM", "Pinecone", "PostgreSQL"],
         color: "#000000"
       }
     ],
     certificates: [
-      { name: "Microsoft Certified: Azure Developer Associate (AZ-204)", issuer: "Microsoft" },
-      { name: "Claude Certified Architect", issuer: "Anthropic" },
-      { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft" },
-      { name: "Oracle Cloud Infrastructure 2025 Foundational Associate", issuer: "Oracle" },
-      { name: "CyberOps Associate", issuer: "CISCO" }
-    ],
-    competitiveProgramming: [
       {
-        platform: "Leetcode",
-        username: "devnarayanan0",
-        details: "Solved 700+ problems, consistently ranked in Top 8% globally with max rating 1835+"
+        name: "Azure Developer Associate (AZ-204)",
+        issuer: "Microsoft",
+        link: "https://learn.microsoft.com/api/credentials/share/en-gb/devnarayanan0/630CFBABC4C61C9F?sharingId=822E3AFDD9559FD0",
+        details: "App development, deployment, storage, security, and integration"
       },
       {
-        platform: "CodeChef",
-        username: "devnarayanan0",
-        details: "Achieved 2 STAR rating with 1400+, solving DSA problems across rated contests"
+        name: "Agentic AI Builder Associate",
+        issuer: "Nebius",
+        link: "https://www.credly.com/badges/7a81ec97-e75d-48f3-9fae-af22510c1cf9/public_url",
+        details: "Agentic AI systems, LLM inference, MCP, RAG pipelines, and AI agents"
+      },
+      {
+        name: "Claude Certified Architect (CCA)",
+        issuer: "Anthropic",
+        link: "https://verify.skilljar.com/c/psdund6jtece",
+        details: "AI-assisted architecture, Claude integration, and AI workflows"
+      },
+      {
+        name: "Azure Fundamentals (AZ-900)",
+        issuer: "Microsoft",
+        link: "https://learn.microsoft.com/api/credentials/share/en-gb/devnarayanan0/5848E0C62679DE5F?sharingId=822E3AFDD9559FD0",
+        details: "Core Azure services, cloud concepts, security, pricing, and governance"
+      },
+      {
+        name: "OCI 2025 Foundational Associate",
+        issuer: "Oracle",
+        link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=FC48E7D84EDDF9015222833B2599B3B865293BC12FA5B38039376DE4B35E5ADE",
+        details: "Oracle Cloud Infrastructure core services, security, pricing, and support"
+      },
+      {
+        name: "CyberOps Associate",
+        issuer: "CISCO",
+        link: "https://www.credly.com/badges/19c1719f-05d0-4bfa-9790-2207c9ad738d/public_url",
+        details: "Security monitoring, threat detection, incident response, and SOC operations"
       }
     ],
     achievements: [
       {
-        title: "Google Maps Platform Awards 2025",
-        details: "Winner (1st in Sustainability) – built GEOSTORM, a calamity alert system using location intelligence.",
-        date: "09/2025"
+        title: "Google Maps Platform Awards 2025 (1st, Sustainability)",
+        details: "Built GEOSTORM, a calamity alert system.",
+        link: "https://lnkd.in/p/gSKVS46s"
       },
       {
-        title: "AWS Emerging Talent Community",
-        details: "Active member, contributing to cloud computing development and multi-cloud learning architectures.",
-        date: "Ongoing"
+        title: "BuildFest '26 (1st out of 30 teams)",
+        details: "Built a real-time product expanding customer use cases.",
+        link: "https://www.linkedin.com/feed/update/urn:li:activity:7492926793075544064/"
       },
       {
-        title: "InnovAItion : DAIICT",
-        details: "Finalist (Fintech track) – engineered fintech analytics models for real-time anomaly detection.",
-        date: "01/2026"
+        title: "Paytm Build for India AI Hackathon (Top 12)",
+        details: "Selected among the top 12 at the Chennai edition, November 2026.",
+        link: "https://lnkd.in/p/gTYCa8tp"
       },
       {
-        title: "Hackwise 2026 : IIM–Indore",
-        details: "Finalist, ranked in the Top 10 out of 2,500 teams across India.",
-        date: "12/2025"
+        title: "LeetCode (devnarayanan0)",
+        details: "Solved 750+ algorithm problems, ranked Top 8% globally, peak rating 1835.",
+        link: "https://leetcode.com/u/devnarayanan0"
+      },
+      {
+        title: "MONAD Blitz (Finalist, 20/3,000+ teams)",
+        details: "Built ADMON, an on-chain ad auction exchange, and reached the finals.",
+        link: "https://www.linkedin.com/feed/update/urn:li:activity:7496552564876926976/"
+      }
+    ],
+    volunteering: [
+      {
+        organization: "AWS Emerging Talent Community",
+        role: "Member",
+        details: "Engaged in cloud learning pathways and real-world AWS projects."
       }
     ]
   }

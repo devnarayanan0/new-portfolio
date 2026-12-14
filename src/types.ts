@@ -7,6 +7,7 @@ export interface Project {
   description: string[];
   tags: string[];
   link?: string;
+  linkLabel?: string;
   color?: string;
 }
 
@@ -16,6 +17,7 @@ export interface Experience {
   duration: string;
   location: string;
   bullets: string[];
+  link?: string;
 }
 
 export interface Education {
@@ -31,21 +33,24 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface CompetitiveProgramming {
-  platform: string;
-  username: string;
-  details: string;
-}
-
 export interface Achievement {
   title: string;
   details: string;
   date?: string;
+  link?: string;
 }
 
 export interface Certificate {
   name: string;
   issuer: string;
+  details?: string;
+  link?: string;
+}
+
+export interface VolunteerExperience {
+  organization: string;
+  role: string;
+  details: string;
 }
 
 export interface UserProfile {
@@ -55,6 +60,7 @@ export interface UserProfile {
   bio: string;
   email: string;
   phone: string;
+  portfolioUrl: string;
   github: string;
   linkedin: string;
   leetcode: string;
@@ -65,8 +71,8 @@ export interface UserProfile {
   skills: SkillCategory[];
   projects: Project[];
   certificates: Certificate[];
-  competitiveProgramming: CompetitiveProgramming[];
   achievements: Achievement[];
+  volunteering: VolunteerExperience[];
 }
 
 export interface GenerationRequest {
